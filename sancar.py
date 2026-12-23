@@ -232,6 +232,24 @@ FR = [((12, 0.05), (0.0, 1.0, 15.6)), ((17, 2.5), (8, 9.0, 14.5)), ((27, 8.0), (
 FRS = smooth([a + b for a, b in FR], 2)                  # su hatti u, yari en, guverte u, yari en, z
 
 
+def yuvarlak_burun(rows):
+    """Guverte hattinin yarim genisligi: basta elips (kut burun), her yerde disbukey. Su hatti degismez."""
+    us = np.union1d(rows[:, 2], [0.1, 0.3, 0.6, 1.2, 3.0, 5.0])               # eski noktalar kalmali
+    yeni = np.array([[np.interp(u, rows[:, 2], c) for c in rows.T] for u in us])
+    w = np.where(us < 65.0, 22.0 * np.sqrt(1 - (np.maximum(65.0 - us, 0) / 65.15) ** 2), yeni[:, 3])
+    tepe = []                                                             # ust dis bukey zarf
+    for p in zip(us, w):
+        while len(tepe) > 1 and ((tepe[-1][0] - tepe[-2][0]) * (p[1] - tepe[-2][1])
+                                 >= (tepe[-1][1] - tepe[-2][1]) * (p[0] - tepe[-2][0])):
+            tepe.pop()
+        tepe.append(p)
+    yeni[:, 3] = np.interp(us, *zip(*tepe))
+    return yeni
+
+
+FRS = yuvarlak_burun(FRS)
+
+
 def bd(u):
     return float(np.interp(u, FRS[:, 2], FRS[:, 3]))
 
@@ -256,6 +274,13 @@ def up_hull():
     return loft([upper_sec(*r) for r in FRS])
 
 
+def burun_alti():
+    """Usturmacanin burunda kesilen kismi: alt kenar basa dogru duz yukselir, dis kalmaz."""
+    z0 = zd(0.0) - 2.9
+    return H(*[(u, y, z) for y in (-20, 20)
+               for u, z in ((-3.0, z0 + 0.705), (-3.0, 5.0), (12.5, 5.0), (12.5, z0 - 2.9375))])
+
+
 def strake():
     """Borda usturmacasi: alti 45 derece."""
     out = []
@@ -266,7 +291,7 @@ def strake():
             secs.append([(b, s * i, z - 3.9), (b, s * max(w - 0.6, 0.3), z - 3.9), (b, s * w, z - 3.3),
                          (b, s * w, z - 1.3), (b, s * max(w - 0.6, 0.3), z - 0.9), (b, s * i, z - 0.9)])
         out.append(loft(secs))
-    return union(out) - box(155.0, 180, -30, 30, 0, 30)
+    return union(out) - box(155.0, 180, -30, 30, 0, 30) - burun_alti()
 
 
 # su alti: (u_su_hatti, yari en, u_omurga, omurga z)
@@ -325,9 +350,11 @@ def kapak(u, y, lu, ly, z):
     return p
 
 
-def serpinti(u0, u1, z0, z1, w=0.9):
-    """Basa dogru yukselen serpinti citasi icin yan goruntu kesiti."""
-    pts = [(X(u0), z0), (X(u1), z1), (X(u1), z1 + w), (X(u0), z0 + w)]
+def serpinti(p0, p1, p2, w=0.9):
+    """Basta asagi kivrilan serpinti citasi: (u, z) uc noktali egri."""
+    t = np.linspace(0, 1, 16)[:, None]
+    c = (1 - t) ** 2 * np.array(p0) + 2 * t * (1 - t) * np.array(p1) + t ** 2 * np.array(p2)
+    pts = [(X(u), z) for u, z in c] + [(X(u), z + w) for u, z in c[::-1]]
     area = sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(pts, pts[1:] + pts[:1]))
     return CrossSection([pts if area > 0 else pts[::-1]])
 
@@ -410,13 +437,13 @@ def build():
         for y in (11.5, 13.3, 15.1):                                # kic platformu oluklari
             lines += box(157.5, 165.5, s * y - 0.23, s * y + 0.23, STERN - 0.35, STERN + 0.05)
     g -= lines
-    cs, _ = text_cs("TCB1201", 4.3)
+    cs, _ = text_cs("TCB1201", 3.6)
+    cs = cs.scale([0.9, 1.0])
     hull0, borda, boya = g, Manifold(), Manifold()
     for s in (1, -1):
         t = cs.mirror([1, 0]) if s > 0 else cs
-        yazi = side_prism(t.translate([X(60.0), 1.1]), s)
-        borda += relief45(hull0, s, t.translate([X(60.0), 1.1]), 0.3)
-        genis = side_prism(t.offset(0.04, JoinType.Miter).translate([X(60.0), 1.1]), s)
+        borda += relief45(hull0, s, t.translate([X(113.0), 1.5]), 0.3)
+        genis = side_prism(t.offset(0.04, JoinType.Miter).translate([X(113.0), 1.5]), s)
         boya += (hull0.translate([0, s * 0.35, 0]) - hull0.translate([0, -s * 0.05, 0])) ^ genis
     g += borda
     ust_kabuk = g - g.translate([0, 0, -0.28])
@@ -448,21 +475,21 @@ def build():
     g -= union(oyuk)
     cita = []                                                                # bas serpinti citalari
     for s in (1, -1):
-        for u0, u1, z0, z1 in ((13.0, 42.0, 7.6, 1.6), (22.0, 43.0, 4.2, 0.6)):
-            c = relief(hullU, s, side_prism(serpinti(u0, u1, z0, z1), s), 0.5)
-            cita.append(c)
+        for egri in (((14.0, 7.4), (24.0, 3.8), (44.0, 2.0)), ((19.0, 3.6), (30.0, 1.4), (46.0, 0.4)),
+                     ((27.0, 7.0), (38.0, 4.6), (55.0, 3.9))):
+            cita.append(relief(hullU, s, side_prism(serpinti(*egri), s), 0.5))
     g += union(cita)
     for c, z in ((P_KOPRU, PLAT), (P_SILAH, PLAT), (P_DIREK, D), (P_VINC, D)):
         g += pin(c, z)
     g -= socket(KEY, 0.0)
     band = loft([[(b, s * (w + 1), z - dz) for s in (1, -1) for dz in (4.0, 0.9)] for _, _, b, w, z in FRS])
-    core = loft([[(b + (0.6 if b < 5 else 0), s * max(w - 1.1, 0.05), z - dz) for s in (1, -1) for dz in (4.5, 0.0)]
+    core = loft([[(b + 0.6 * max(1 - b / 8, 0), s * max(w - 1.1, 0.05), z - dz) for s in (1, -1) for dz in (4.5, 0.0)]
                  for _, _, b, w, z in FRS])
-    fender = band - core
+    fender = band - core - burun_alti()
     deck = top_skin(g) ^ union([box(-5, 175, -30, 30, STERN - 0.5, PLAT + 5.0)])
     side = (plat - box(0, 200, -30, 30, PLAT - 0.35, 40)) ^ box(14, 96, -20, 20, D + 0.05, 30)
     serit = loft([[(b, s * (w + 1), z - dz) for s in (1, -1) for dz in (2.6, 1.9)] for _, _, b, w, z in FRS])
-    paint["ust"] = [("gri", radom), ("koyu", roller), ("beyaz", boya), ("serit", lines),
+    paint["ust"] = [("gri", radom), ("koyu", roller), ("beyaz", boya), ("serit", lines), ("serit", union(cita)),
                     ("serit", serit - core), ("fender", fender), ("serit", caps), ("koyu", side), ("koyu", bant), ("koyu", union(kaymaz)),
                     ("guverte", deck)]
 
@@ -725,10 +752,6 @@ def stand(lower):
 
 
 # ------------------------------------------------------------ disa aktarma
-def mat(a):
-    return np.array(a, float)
-
-
 def place(flip, z):
     """flip: X ekseninde 180 derece (ters baski)."""
     return [[1, 0, 0, 0], [0, -1, 0, 0], [0, 0, -1, z]] if flip else [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, z]]

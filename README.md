@@ -24,12 +24,13 @@ Boy ve en yayınlanan değerlerdir. Diğer bütün oranlar fotoğraflardan göz 
 ## Emin olunmayanlar
 
 Su altı biçimi ve su jeti ağızları hiçbir fotoğrafta görünmüyor; tahmindir. Kıçtaki donanım, teknenin denizde çekilmiş fotoğraflarındaki sarı vinç ve kıç çerçevesiyle yapıldı. Üreticinin tanıtım görselinde aynı yerde bir füze lançeri var; bu makette o yok. Envanterdeki teknenin hangi donanımla çalıştığı açık kaynaktan doğrulanamadı.
+2025 kabul testlerindeki fotoğrafta güvertede SANCAR yazısı görülüyor; envanterdeki hali gösteren fotoğraflarda seçilemediği için eklenmedi. Aynı fotoğraflarda baş güvertedeki açık renkli desen de yapılmadı.
 Antenler ve korkuluk dikmeleri gerçek orandan kalındır, ince kabloların çoğu yapılmadı. Silah istasyonunun ve sensörlerin yalnız dış kütlesi vardır.
 Güvertedeki kapakların, kaymaz alanların, panel çizgilerinin, mapaların, direk merdiveni ve bileziklerinin, karina çizgilerinin yerleri ve sayıları fotoğraflardan seçilemiyor; göze uygun yerleştirildi. Güverte hattındaki baş yükselişi fotoğrafla karşılaştırıldı ve değiştirilmedi.
 
 ## Ayrıntılar
 
-- Baş iki yanda TCB1201 yazısı, borda usturmacası ve ek yerleri, baş serpinti çıtaları
+- İki bordada direğin altında, biraz kıça doğru TCB1201 yazısı, küt ve yuvarlak burnu saran borda usturmacası ve ek yerleri, başta kavisli serpinti çıtaları
 - Kabinin iki yanında gri küre kubbeler, ön ve yan camlar, seyir fenerleri
 - Güvertede panel çizgileri, menteşeli ve kulplu kapaklar, kaymaz alanlar, koç boynuzları, babalar, mapalar, korkuluklar
 - Silah istasyonunda kapak çerçeveleri, kutular, namlu bilezikleri, sensör camları
@@ -74,7 +75,7 @@ Bütün pimler yamuk kesitlidir (baş tarafı geniş), her parça tek yönde otu
 ![parçalar](render_parcalar.png)
 ![yarım kesit](render_montaj.png)
 
-Güverte koyu gri, lumbar çevresindeki usturmaca siyah ve üzerinde açık gri şerit, bordadaki TCB1201 yazısı beyaz, kıçtaki tambur beyaz, direkteki radar kubbesi beyaz, fenerler kırmızı, beyaz ve mavi, kabin fenerleri kırmızı (iskele) ve yeşil (sancak) boyanır. TCB1201 yazısı STL'de 0,3 mm kabartma, çizgiler sığ girintidir.
+Güverte koyu gri, lumbar çevresindeki usturmaca siyah ve üzerinde açık gri şerit, bordadaki TCB1201 yazısı beyaz, baştaki serpinti çıtaları açık gri, kıçtaki tambur beyaz, direkteki radar kubbesi beyaz, fenerler kırmızı, beyaz ve mavi, kabin fenerleri kırmızı (iskele) ve yeşil (sancak) boyanır. TCB1201 yazısı STL'de 0,3 mm kabartma, çizgiler sığ girintidir.
 
 ## Klasörler
 
