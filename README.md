@@ -63,7 +63,7 @@ Bu maket henüz basılarak denenmedi. Geçmeler sıkı gelirse pim kenarlarını
 
 ## Montaj
 
-Bütün pimler yamuk kesitlidir (baş tarafı geniş), her parça tek yönde oturur. Boşluk her yanda yaklaşık 0,13 mm. Önce kuru deneyin, sonra yapıştırın.
+Bütün pimler yamuk kesitlidir (baş tarafı geniş), her parça tek yönde oturur. Boşluk her yanda yaklaşık 0,13 mm. Güverte pimlerinin eni ve boyu birbirinden farklıdır, her parça yalnız kendi pimine girer; girmiyorsa zorlamayın. Önce kuru deneyin, sonra yapıştırın.
 
 1. Kamayı `1_alt_govde` içindeki yuvaya koyun; geniş ucu başa gelir.
 2. `2_ust_govde`yi kamanın üstüne indirin.

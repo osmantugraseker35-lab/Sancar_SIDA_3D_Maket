@@ -118,10 +118,11 @@ def socket(c, z, depth=DEEP, d=1):
 
 
 KEY = trap(70, 122, 5.0, 3.5)
-P_KOPRU = trap(58, 67, 3.0, 2.2)
-P_SILAH = trap(77.5, 83.5, 2.4, 1.7)
-P_DIREK = trap(101.5, 110.5, 3.2, 2.4)
-P_VINC = trap(141, 149, 3.0, 2.2)
+# guverte pimleri boy ve en olarak capraz: hicbiri baskasinin yuvasina girmez
+P_KOPRU = trap(58, 67, 2.0, 1.2)
+P_SILAH = trap(77.5, 83.5, 3.15, 2.2)
+P_DIREK = trap(103.5, 108.5, 3.8, 3.0)
+P_VINC = trap(141, 149, 2.6, 1.8)
 P_STAND = trap(50, 60, 2.4, 1.6)
 
 # ------------------------------------------------------------ egri, yazi, ayrinti yardimcilari
